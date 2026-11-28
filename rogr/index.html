@@ -15,13 +15,17 @@
 <h1>Rogr</h1>
 <p>Weiter zu rogr.app … / Continuing to rogr.app …</p>
 <p><a href="https://rogr.app/">https://rogr.app/</a></p>
-<noscript><p>Bitte öffne <a href="https://rogr.app/">rogr.app</a>. / Please open <a href="https://rogr.app/">rogr.app</a>.</p></noscript>
+<noscript><p>Bitte öffne <a href="https://rogr.app/">rogr.app</a> und gib dort den Code aus deiner Einladung ein.<br>Please open <a href="https://rogr.app/">rogr.app</a> and enter the code from your invitation there.</p></noscript>
+
+<footer style="margin-top: 2.5rem; font-size: .9rem; color: #666;">
+<p><a href="https://bertramplischke.github.io/impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz / Privacy</a></p>
+</footer>
 
 <script>
   // Alter Einladungslink (?c=CODE) -> neue Adresse mit Code im Fragment. Ziel fest; übernommen wird nur der bereinigte Code.
   function normalisiere(roh) {
     var c = String(roh || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
-    return [8, 10, 12, 16].indexOf(c.length) >= 0 ? c : "";
+    return c.length >= 6 && c.length <= 16 ? c : "";
   }
   function zielFuer(search) {
     var code = normalisiere(new URLSearchParams(search || "").get("c"));
