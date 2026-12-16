@@ -21,13 +21,11 @@
     },
     abgelaufen: {
       titel: 'Der Bestätigungslink ist abgelaufen',
-      absaetze: ['Der Link war 48 Stunden gültig. Bitte trage deine Unterkunft noch einmal ein, dann bekommst du einen neuen Link.'],
-      link: ['eintragen.html', 'Unterkunft noch einmal eintragen']
+      absaetze: ['Der Link war 48 Stunden gültig. Das Formular ist zurzeit nicht geschaltet. Bei Fragen: apps@bertramplischke.de']
     },
     ungueltig: {
       titel: 'Der Bestätigungslink ist ungültig',
-      absaetze: ['Dieser Link passt zu keinem Eintrag (vielleicht wurde er unvollständig kopiert oder der Eintrag ist schon gelöscht). Bitte trage deine Unterkunft noch einmal ein oder schreib uns an apps@bertramplischke.de.'],
-      link: ['eintragen.html', 'Unterkunft noch einmal eintragen']
+      absaetze: ['Dieser Link passt zu keinem Eintrag (vielleicht wurde er unvollständig kopiert oder der Eintrag ist schon gelöscht). Das Formular ist zurzeit nicht geschaltet. Bei Fragen: apps@bertramplischke.de']
     },
     fehler: {
       titel: 'Das hat leider nicht geklappt',
@@ -50,12 +48,4 @@
     p.textContent = a;
     box.appendChild(p);
   });
-  if (t.link) {
-    var weiter = document.getElementById('weiter');
-    weiter.textContent = '';
-    var a = document.createElement('a');
-    a.href = t.link[0];
-    a.textContent = t.link[1];
-    weiter.appendChild(a);
-  }
 })();
